@@ -24,6 +24,30 @@
           "value": "该猜想为主向下闭语言的平方根提出了明确的二次状态复杂度上界，限制了长度受限的词所能产生的不同后续语言个数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the ceiling is one and the bound is three. The natural value c squared is at least c for all admissible n. Words of length zero are covered and the DFA has an initial state.",
+        "correspondence": {
+          "conclusion": "The numerical bound is c squared minus c plus three. The target asks for a complete deterministic recognizer with at most that many states for each input.",
+          "correspondence": "Taking the DFA on distinct left quotients gives one implication from the maximum bound. Any recognizing complete DFA has at least as many reachable states as there are distinct left quotients, giving the reverse implication.",
+          "definitions": "Lists encode finite words, x ++ x is concatenation, and List.Sublist (x ++ x) w encodes membership in the square root. The quotient count is the complete DFA state complexity.",
+          "hypotheses": "The target ranges over positive natural n and every word of length at most n in every finite alphabet, as in the paper’s maximum and its finite-alphabet convention.",
+          "reviewer": "site-review-iqWvgSGMYMw-3DmK4G8u41NvnVwRfCljiBU-wS-Z_h0",
+          "scope": "The inequality is the registered clause. The equality claiming that the particular word U_n attains the maximum is the other paper clause and has its own source coordinate.",
+          "source_statement": "Jérôme Guyot, arXiv:2407.10355v1, section 2.2, page 10, Conjecture 2.10, universal inequality for the maximum defined on page 9 by Definition 2.7."
+        },
+        "dependencies": "Paper Definitions 1.1, 1.3, 1.10, 2.1, and 2.7 and Theorem 1.12 give the correspondence. The target imports Mathlib.Computability.MyhillNerode. The proposed disproof cites the fixed TrureTuring declaration at b253d330cf4d798996da941c53ba792e34f46e40.",
+        "domains": "Every finite alphabet can be represented by a finite type at universe zero up to relabeling. The word domain includes epsilon and the alphabet domain includes the harmless empty case.",
+        "evidence": {
+          "audit_sha256": "24e33247c6a67adfab31175448de0501d9254920295f259d0c1a53b01b63b4db",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c3b49c0edda3363eef146614969de79758b59611d5b0e76689585888aaf6f6d"
+        },
+        "nonvacuity": "The fixed declaration instantiates n = 12, A = Fin 4, and w = abcdabcdabdc. The resulting bound is fifteen while the existing result requires at least sixteen states.",
+        "preparer": "site-publication-f70ab8f3c3f13e36764c0d381db4a2da03f01230",
+        "reviewer": "site-review-iqWvgSGMYMw-3DmK4G8u41NvnVwRfCljiBU-wS-Z_h0",
+        "source_sha256": "6ba4e75b95483e68b748015660ba6ecf7f2a5c0eed1f4c5972d9f677ef3ddf80",
+        "target_digest": "55ae1b0f423a2154cf51b799d925815c6d9a57376eb0fac13c5b376aaf591b2d"
+      },
       "source": {
         "authors": [
           "Jérôme Guyot"
@@ -34,7 +58,7 @@
         "revision": "f70ab8f3c3f13e36764c0d381db4a2da03f01230",
         "sha256": "6ba4e75b95483e68b748015660ba6ecf7f2a5c0eed1f4c5972d9f677ef3ddf80"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "55ae1b0f423a2154cf51b799d925815c6d9a57376eb0fac13c5b376aaf591b2d"
     }
   }
