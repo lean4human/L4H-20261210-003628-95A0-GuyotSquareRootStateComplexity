@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-003628-95A0-GuyotSquareRootStateComplexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite alphabet $\\Sigma$ and a word $w\\in\\Sigma^*$, let $\\downarrow(w)$ be the language of all scattered subsequences of $w$. Its square-root language is\n$$\n\\sqrt{\\downarrow(w)}=\\{x\\in\\Sigma^*:xx\\preceq w\\},\n$$\nwhere $\\preceq$ denotes the scattered subsequence relation. Write $\\kappa(L)$ for the number of distinct left quotients of a regular language $L$. For $n\\ge 1$, set $c(n)=\\lceil n/3\\rceil$ and let $\\alpha(n)$ be the maximum of $\\kappa(\\sqrt{\\downarrow(w)})$ over finite alphabets and words of length at most $n$.\n\nIs the universal upper bound in Guyot's Conjecture 2.10 true?\n$$\n\\forall n\\ge 1,\\qquad \\alpha(n)\\le c(n)^2-c(n)+3.\n$$\nEquivalently, for every positive integer $n$, finite alphabet $\\Sigma$, and word $w\\in\\Sigma^*$ with $|w|\\le n$, does there exist a complete deterministic finite automaton recognizing $\\sqrt{\\downarrow(w)}$ with at most $c(n)^2-c(n)+3$ states?",
+          "title": "Guyot’s Conjecture 2.10 on the upper bound for square-root state complexity",
+          "value": "The conjecture proposes an explicit quadratic state bound for square roots of principal downward-closed languages. It constrains how many distinct continuation languages can arise from subwords of a bounded-length word."
+        },
+        "zh": {
+          "statement": "设 $\\Sigma$ 为有限字母表，$w\\in\\Sigma^*$ 为一个词。记 $\\downarrow(w)$ 为 $w$ 的所有散布子序列构成的语言，其平方根语言为\n$$\n\\sqrt{\\downarrow(w)}=\\{x\\in\\Sigma^*:xx\\preceq w\\},\n$$\n其中 $\\preceq$ 表示散布子序列关系。记 $\\kappa(L)$ 为正则语言 $L$ 的不同左商的个数。对 $n\\ge 1$，令 $c(n)=\\lceil n/3\\rceil$，并记 $\\alpha(n)$ 为遍历有限字母表及长度不超过 $n$ 的词 $w$ 时 $\\kappa(\\sqrt{\\downarrow(w)})$ 的最大值。\n\nGuyot 猜想 2.10 中的普适上界是否成立？\n$$\n\\forall n\\ge 1,\\qquad \\alpha(n)\\le c(n)^2-c(n)+3.\n$$\n等价地，对任意正整数 $n$、有限字母表 $\\Sigma$ 及满足 $|w|\\le n$ 的词 $w\\in\\Sigma^*$，是否存在一个状态数至多为 $c(n)^2-c(n)+3$、恰好识别 $\\sqrt{\\downarrow(w)}$ 的完全确定性有限自动机？",
+          "title": "Guyot 猜想 2.10 的平方根状态复杂度上界",
+          "value": "该猜想为主向下闭语言的平方根提出了明确的二次状态复杂度上界，限制了长度受限的词所能产生的不同后续语言个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jérôme Guyot"
+        ],
+        "locator": "§2.2, Conjecture 2.10, PDF and printed p. 10, upper-bound conjunct; Definition 2.7, p. 9, defines α(n). Remark 2.11, p. 10, records the experimental range n ≤ 11.",
+        "path": "README.md",
+        "prior_credit": "Guyot posed the upper bound in Conjecture 2.10 and reported experimental support through n = 11 in Remark 2.11. The cited TrureTuring formalization refutes the universal bound using the word abcdabcdabdc of length twelve, whose square-root language needs at least sixteen states, while the conjectured bound is fifteen.",
+        "revision": "f70ab8f3c3f13e36764c0d381db4a2da03f01230",
+        "sha256": "6ba4e75b95483e68b748015660ba6ecf7f2a5c0eed1f4c5972d9f677ef3ddf80"
+      },
+      "state": "preparing",
+      "target_digest": "55ae1b0f423a2154cf51b799d925815c6d9a57376eb0fac13c5b376aaf591b2d"
+    }
+  }
 }
