@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite alphabet $\\Sigma$ and a word $w\\in\\Sigma^*$, let $\\downarrow(w)$ be the language of all scattered subsequences of $w$. Its square-root language is\n$$\n\\sqrt{\\downarrow(w)}=\\{x\\in\\Sigma^*:xx\\preceq w\\},\n$$\nwhere $\\preceq$ denotes the scattered subsequence relation.",
+      "id": "square-root-language",
+      "lean_fragment": "def GuyotSquareRootStateComplexity.squareRootLanguage {A : Type} (w : List A) : Language A :=\n  {x | List.Sublist (x ++ x) w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\kappa(L)$ for the number of distinct left quotients of a regular language $L$. For $n\\ge 1$, set $c(n)=\\lceil n/3\\rceil$ and let $\\alpha(n)$ be the maximum of $\\kappa(\\sqrt{\\downarrow(w)})$ over finite alphabets and words of length at most $n$.\n\nIs the universal upper bound in Guyot's Conjecture 2.10 true?\n$$\n\\forall n\\ge 1,\\qquad \\alpha(n)\\le c(n)^2-c(n)+3.\n$$",
+      "id": "worst-case-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    ∀ (A : Type) [Finite A] (w : List A), w.length ≤ n →\n      let c := (n + 2) / 3\n      ∃ m : ℕ, m ≤ c ^ 2 - c + 3 ∧\n        ∃ M : DFA A (Fin m), M.accepts = GuyotSquareRootStateComplexity.squareRootLanguage w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every positive integer $n$, finite alphabet $\\Sigma$, and word $w\\in\\Sigma^*$ with $|w|\\le n$, does there exist a complete deterministic finite automaton recognizing $\\sqrt{\\downarrow(w)}$ with at most $c(n)^2-c(n)+3$ states?",
+      "id": "complete-dfa",
+      "lean_fragment": "∃ m : ℕ, m ≤ c ^ 2 - c + 3 ∧\n        ∃ M : DFA A (Fin m), M.accepts = GuyotSquareRootStateComplexity.squareRootLanguage w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Words are finite lists of letters, including the empty word. The relation $x\\preceq w$ allows deletion of letters while preserving order. The left quotient by $u$ is $L/u=\\{v:uv\\in L\\}$, and $\\kappa(L)$ counts the empty quotient whenever it occurs. By the Myhill–Nerode theorem this is the state count of the minimal complete DFA. The Lean expression $(n+2)/3$ uses natural number division and equals $\\lceil n/3\\rceil$. The alphabet is finite and $n$ is positive.",
+      "id": "assumptions-and-conventions",
+      "lean_fragment": "∀ (n : ℕ), 0 < n →\n    ∀ (A : Type) [Finite A] (w : List A), w.length ≤ n →\n      let c := (n + 2) / 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f70ab8f3c3f13e36764c0d381db4a2da03f01230",
+  "reading": {
+    "en": {
+      "contribution": "This target expresses the universal upper-bound clause of Conjecture 2.10 as existence of a complete DFA for each positive length budget, finite alphabet, and eligible word.",
+      "credit": "Jérôme Guyot proposed the bound in 2024 and reported experimental support through n = 11. TrureTuring supplies the later formal disproof by a length-twelve word.",
+      "motivation": "Words that permit different continuations can force different states in every complete recognizer. Guyot proposed an explicit bound for square roots of principal downward closures.",
+      "statement": "For a finite alphabet $\\Sigma$ and a word $w\\in\\Sigma^*$, let $\\downarrow(w)$ be the language of all scattered subsequences of $w$. Its square-root language is\n$$\n\\sqrt{\\downarrow(w)}=\\{x\\in\\Sigma^*:xx\\preceq w\\},\n$$\nwhere $\\preceq$ denotes the scattered subsequence relation. Write $\\kappa(L)$ for the number of distinct left quotients of a regular language $L$. For $n\\ge 1$, set $c(n)=\\lceil n/3\\rceil$ and let $\\alpha(n)$ be the maximum of $\\kappa(\\sqrt{\\downarrow(w)})$ over finite alphabets and words of length at most $n$.\n\nIs the universal upper bound in Guyot's Conjecture 2.10 true?\n$$\n\\forall n\\ge 1,\\qquad \\alpha(n)\\le c(n)^2-c(n)+3.\n$$\nEquivalently, for every positive integer $n$, finite alphabet $\\Sigma$, and word $w\\in\\Sigma^*$ with $|w|\\le n$, does there exist a complete deterministic finite automaton recognizing $\\sqrt{\\downarrow(w)}$ with at most $c(n)^2-c(n)+3$ states?",
+      "title": "Guyot’s Conjecture 2.10 on the upper bound for square-root state complexity"
+    },
+    "zh": {
+      "contribution": "本题固定猜想 2.10 的普适上界合取项，将其写为对每个正整数长度上限、有限字母表及合格的词，存在满足状态数上界的完全确定性有限自动机。",
+      "credit": "Jérôme Guyot 于 2024 年提出该上界，并报告了 n 至多为 11 时的实验结果。TrureTuring 后续以长度十二的词给出形式化否证。",
+      "motivation": "能接续不同词的前缀可能迫使完全确定性有限自动机使用不同状态。Guyot 为主向下闭语言的平方根提出了显式上界。",
+      "statement": "设 $\\Sigma$ 为有限字母表，$w\\in\\Sigma^*$ 为一个词。记 $\\downarrow(w)$ 为 $w$ 的所有散布子序列构成的语言，其平方根语言为\n$$\n\\sqrt{\\downarrow(w)}=\\{x\\in\\Sigma^*:xx\\preceq w\\},\n$$\n其中 $\\preceq$ 表示散布子序列关系。记 $\\kappa(L)$ 为正则语言 $L$ 的不同左商的个数。对 $n\\ge 1$，令 $c(n)=\\lceil n/3\\rceil$，并记 $\\alpha(n)$ 为遍历有限字母表及长度不超过 $n$ 的词 $w$ 时 $\\kappa(\\sqrt{\\downarrow(w)})$ 的最大值。\n\nGuyot 猜想 2.10 中的普适上界是否成立？\n$$\n\\forall n\\ge 1,\\qquad \\alpha(n)\\le c(n)^2-c(n)+3.\n$$\n等价地，对任意正整数 $n$、有限字母表 $\\Sigma$ 及满足 $|w|\\le n$ 的词 $w\\in\\Sigma^*$，是否存在一个状态数至多为 $c(n)^2-c(n)+3$、恰好识别 $\\sqrt{\\downarrow(w)}$ 的完全确定性有限自动机？",
+      "title": "Guyot 猜想 2.10 的平方根状态复杂度上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-003628-95A0-GuyotSquareRootStateComplexity",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the ceiling is one and the bound is three. The natural value c squared is at least c for all admissible n. Words of length zero are covered and the DFA has an initial state.",
+    "correspondence": {
+      "conclusion": "The numerical bound is c squared minus c plus three. The target asks for a complete deterministic recognizer with at most that many states for each input.",
+      "correspondence": "Taking the DFA on distinct left quotients gives one implication from the maximum bound. Any recognizing complete DFA has at least as many reachable states as there are distinct left quotients, giving the reverse implication.",
+      "definitions": "Lists encode finite words, x ++ x is concatenation, and List.Sublist (x ++ x) w encodes membership in the square root. The quotient count is the complete DFA state complexity.",
+      "hypotheses": "The target ranges over positive natural n and every word of length at most n in every finite alphabet, as in the paper’s maximum and its finite-alphabet convention.",
+      "reviewer": "site-review-iqWvgSGMYMw-3DmK4G8u41NvnVwRfCljiBU-wS-Z_h0",
+      "scope": "The inequality is the registered clause. The equality claiming that the particular word U_n attains the maximum is the other paper clause and has its own source coordinate.",
+      "source_statement": "Jérôme Guyot, arXiv:2407.10355v1, section 2.2, page 10, Conjecture 2.10, universal inequality for the maximum defined on page 9 by Definition 2.7."
+    },
+    "dependencies": "Paper Definitions 1.1, 1.3, 1.10, 2.1, and 2.7 and Theorem 1.12 give the correspondence. The target imports Mathlib.Computability.MyhillNerode. The proposed disproof cites the fixed TrureTuring declaration at b253d330cf4d798996da941c53ba792e34f46e40.",
+    "domains": "Every finite alphabet can be represented by a finite type at universe zero up to relabeling. The word domain includes epsilon and the alphabet domain includes the harmless empty case.",
+    "nonvacuity": "The fixed declaration instantiates n = 12, A = Fin 4, and w = abcdabcdabdc. The resulting bound is fifteen while the existing result requires at least sixteen states.",
+    "preparer": "site-publication-f70ab8f3c3f13e36764c0d381db4a2da03f01230",
+    "reviewer": "site-review-iqWvgSGMYMw-3DmK4G8u41NvnVwRfCljiBU-wS-Z_h0",
+    "source_sha256": "6ba4e75b95483e68b748015660ba6ecf7f2a5c0eed1f4c5972d9f677ef3ddf80",
+    "target_digest": "55ae1b0f423a2154cf51b799d925815c6d9a57376eb0fac13c5b376aaf591b2d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jérôme Guyot"
+    ],
+    "locator": "§2.2, Conjecture 2.10, PDF and printed p. 10, upper-bound conjunct; Definition 2.7, p. 9, defines α(n). Remark 2.11, p. 10, records the experimental range n ≤ 11.",
+    "path": "README.md",
+    "prior_credit": "Guyot posed the upper bound in Conjecture 2.10 and reported experimental support through n = 11 in Remark 2.11. The cited TrureTuring formalization refutes the universal bound using the word abcdabcdabdc of length twelve, whose square-root language needs at least sixteen states, while the conjectured bound is fifteen.",
+    "revision": "f70ab8f3c3f13e36764c0d381db4a2da03f01230",
+    "sha256": "6ba4e75b95483e68b748015660ba6ecf7f2a5c0eed1f4c5972d9f677ef3ddf80"
+  },
+  "source_digest": "6ba4e75b95483e68b748015660ba6ecf7f2a5c0eed1f4c5972d9f677ef3ddf80",
+  "sources": {
+    "README.md": {
+      "sha256": "6ba4e75b95483e68b748015660ba6ecf7f2a5c0eed1f4c5972d9f677ef3ddf80"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Computability.MyhillNerode\n\n/-- The words whose square is a scattered subsequence of a given word. -/\ndef GuyotSquareRootStateComplexity.squareRootLanguage {A : Type} (w : List A) : Language A :=\n  {x | List.Sublist (x ++ x) w}\n\n/-- The universal upper bound in Guyot's Conjecture 2.10. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    ∀ (A : Type) [Finite A] (w : List A), w.length ≤ n →\n      let c := (n + 2) / 3\n      ∃ m : ℕ, m ≤ c ^ 2 - c + 3 ∧\n        ∃ M : DFA A (Fin m), M.accepts = GuyotSquareRootStateComplexity.squareRootLanguage w\n",
+    "state": "preparing",
+    "target_digest": "55ae1b0f423a2154cf51b799d925815c6d9a57376eb0fac13c5b376aaf591b2d"
+  },
+  "target_id": "proposition"
+}

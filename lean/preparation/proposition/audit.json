@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty word belongs to this square root for every w. If w is empty, epsilon is its only member. Repeated letters keep their multiplicity and order in List.Sublist.",
+      "clause": "square-root-language",
+      "conclusion": "Membership in the Lean language is precisely the condition shown in the display, with x ++ x as the concatenation and w as the word from which positions may be deleted.",
+      "definitions": "Definitions 1.1 and 1.3 on page 4 and Definition 2.1 on page 6 give x in the square root exactly when xx is an order-preserving scattered subword of w. List.Sublist (x ++ x) w expresses that condition.",
+      "dependencies": "The paper definitions determine the subword direction and the role of concatenation. Target.lean lines 4–5 use Mathlib Language and List.Sublist to encode membership.",
+      "hypotheses": "The displayed definition assumes a word over a finite alphabet. Finiteness is required at the target quantifier and the language definition accepts each word as a finite list.",
+      "nonvacuity": "The empty word supplies a member for every w. With a one-letter alphabet and w = aa, the one-letter word a is also in the square root.",
+      "quantifiers": "The square-root definition ranges over every word x in the same alphabet as the given word w. The finite-alphabet requirement appears in the enclosing proposition.",
+      "scope_and_credit": "Guyot supplies the mathematical definitions. This clause uses square roots of principal downward closures, the language family in the bound from Conjecture 2.10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive n, c is at least one and c squared is at least c, so natural subtraction gives the claimed expression. The bound includes length n and covers every shorter word.",
+      "clause": "worst-case-bound",
+      "conclusion": "For each n the maximum is bounded by c(n) squared minus c(n) plus three exactly when every allowed word admits that bound on its minimal complete DFA. The target states the latter with an existential DFA.",
+      "definitions": "The source uses the number of left quotients as the state complexity. It sets c(n) to the ceiling of n/3. The Lean natural quotient (n + 2) / 3 is that ceiling.",
+      "dependencies": "Definition 2.7 on page 9 and Conjecture 2.10 on page 10 give the maximum and its bound. Theorem 1.12 connects quotient count to complete recognition.",
+      "hypotheses": "The source preliminaries assume a finite alphabet. Definition 2.7 includes all word lengths through n, and the conjecture specifies n greater than zero.",
+      "nonvacuity": "The maximizing family contains the empty word. With n fixed, word equality patterns up to relabeling are finite. For nonempty alphabets extra letters go to the empty quotient, which is already reachable by a word longer than the finite language permits.",
+      "quantifiers": "Conjecture 2.10 ranges over positive natural n. Definition 2.7 takes the maximum over words with length at most n. The target expands this into quantifiers over n, a finite alphabet, and every admissible word.",
+      "scope_and_credit": "The upper bound is Guyot’s 2024 conjecture on page 10, with experimental evidence through n = 11 in Remark 2.11. The proposed equality for the word U_n is a separate clause of the paper conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty quotient is a state when reachable. Fin 0 admits no initial state, so the existential over m cannot be satisfied by a zero-state automaton.",
+      "clause": "complete-dfa",
+      "conclusion": "An automaton with m states bounds the quotient count by m because prefixes reaching one state have the same left quotient. Conversely the automaton of distinct left quotients is complete and achieves that quotient count.",
+      "definitions": "Fin m has m elements. In Mathlib a DFA has an initial state and a total transition function. M.accepts is its language of accepted words.",
+      "dependencies": "Page 5, Definition 1.10 and Theorem 1.12 supply the canonical state count. Page 6, Lemma 1.16 uses the left quotient by a prefix. The fixed Lean result uses Language.leftQuotient_accepts_apply.",
+      "hypotheses": "The witnesses are sought for the finite alphabet and word constrained by the preceding hypotheses. The existential requires both the numeric upper bound and exact recognition.",
+      "nonvacuity": "The fixed upstream theorem gives 16 ≤ m for every DFA recognizing the square-root language of abcdabcdabdc. The claimed bound at n = 12 is 15.",
+      "quantifiers": "For every admissible n, alphabet and word, the witnesses are a natural count m and a DFA with state type Fin m. They may depend on all three inputs.",
+      "scope_and_credit": "This machine formulation is equivalent to the registered upper bound. The fixed TrureTuring result has the opposite direction and supplies the credited later refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Over an empty alphabet the only word is epsilon and a single accepting state suffices. Over a nonempty alphabet the square root of the empty word has an accepting start and a rejecting sink. Both fit the bound for positive n.",
+      "clause": "assumptions-and-conventions",
+      "conclusion": "The premises preserve the intended domain, and the natural division in the Lean fragment produces the ceiling used by the bound for each admissible n.",
+      "definitions": "The frozen README uses L/u for the left quotient, whose members v satisfy uv in L. The complete DFA formulation counts the empty quotient whenever it is reached. List.length gives the word length.",
+      "dependencies": "Definitions 1.1 and 1.3, Theorem 1.12, Remarks 1.13 and 1.17, and Definition 2.1 give the paper conventions. The frozen Lean fragment uses natural division with divisor three.",
+      "hypotheses": "Zero length and repeated letters are permitted. The positive n premise and the finite typeclass constrain the outer parameters, and w.length ≤ n is the only restriction on w.",
+      "nonvacuity": "The finite-type condition and word-length hypothesis hold for Fin 4 and the twelve-letter witness at n = 12. This instance demonstrates that the quantified premises can all hold.",
+      "quantifiers": "The assumptions refer to every positive natural n, finite alphabet and word. Membership and quotient tests range over all finite words over the alphabet.",
+      "scope_and_credit": "The premises pertain to the universal upper-bound clause. Guyot’s paper is the origin and the later fixed TrureTuring declaration is the cited disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c3b49c0edda3363eef146614969de79758b59611d5b0e76689585888aaf6f6d",
+  "repository": "lean4human/L4H-20261210-003628-95A0-GuyotSquareRootStateComplexity",
+  "reviewer_operation": "site-review-iqWvgSGMYMw-3DmK4G8u41NvnVwRfCljiBU-wS-Z_h0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses cover the frozen statement and assumptions, including the language construction, the worst-case upper bound, its equivalent recognizer formulation, and the domain and quotient conventions. They preserve the entire inequality of the source conjecture. The equality for the proposed extremizing word is documented as an independent clause of that conjecture.",
+  "source_digest": "6ba4e75b95483e68b748015660ba6ecf7f2a5c0eed1f4c5972d9f677ef3ddf80",
+  "target_id": "proposition"
+}
